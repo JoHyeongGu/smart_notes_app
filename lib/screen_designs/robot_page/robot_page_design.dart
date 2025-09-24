@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile_notes/widgets/txt.dart';
 
@@ -10,6 +11,17 @@ class RobotPageDesign extends StatefulWidget {
 }
 
 class _RobotPageDesignState extends State<RobotPageDesign> {
+  late ScrollController scrollController;
+
+  @override
+  void initState() {
+    super.initState();
+    scrollController = ScrollController();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      scrollController.jumpTo(scrollController.position.maxScrollExtent);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -20,6 +32,22 @@ class _RobotPageDesignState extends State<RobotPageDesign> {
             color: Colors.white,
             child: Stack(
               children: [
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: IconButton(
+                    onPressed: () {
+                      widget.headController.animateToPage(
+                        0,
+                        duration: Duration(seconds: 1),
+                        curve: Curves.easeInOutCirc,
+                      );
+                    },
+                    icon: Icon(
+                      Icons.arrow_back_ios,
+                      size: constraints.maxWidth * 0.06,
+                    ),
+                  ),
+                ),
                 Align(
                   alignment: Alignment.topCenter,
                   child: Padding(
@@ -90,9 +118,35 @@ class _RobotPageDesignState extends State<RobotPageDesign> {
                             child: Stack(
                               children: [
                                 SingleChildScrollView(
+                                  controller: scrollController,
                                   child: Column(
                                     spacing: constraints.maxHeight * 0.02,
                                     children: [
+                                      Row(
+                                        children: [
+                                          Container(
+                                            decoration: BoxDecoration(
+                                              color: Colors.grey[600],
+                                              borderRadius:
+                                                  BorderRadius.circular(15),
+                                            ),
+                                            margin: EdgeInsets.symmetric(
+                                              horizontal:
+                                                  constraints.maxWidth * 0.02,
+                                            ),
+                                            padding: EdgeInsets.symmetric(
+                                              vertical: 10,
+                                              horizontal: 15,
+                                            ),
+                                            child: Txt(
+                                              "(환영 메세지)",
+                                              color: Colors.white,
+                                              size:
+                                                  constraints.maxWidth * 0.038,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                       Row(
                                         mainAxisAlignment:
                                             MainAxisAlignment.end,
@@ -318,6 +372,7 @@ class _RobotPageDesignState extends State<RobotPageDesign> {
                                           ),
                                         ],
                                       ),
+                                      SizedBox(height: 45),
                                     ],
                                   ),
                                 ),
@@ -338,10 +393,35 @@ class _RobotPageDesignState extends State<RobotPageDesign> {
                                       children: [
                                         Expanded(
                                           child: Container(
+                                            height: 50,
                                             decoration: BoxDecoration(
                                               color: Colors.white,
                                               borderRadius:
                                                   BorderRadius.circular(10),
+                                            ),
+                                            child: TextField(
+                                              cursorColor: Colors.grey,
+                                              cursorHeight: 15,
+                                              style: TextStyle(
+                                                fontFamily: "memo",
+                                                fontSize: 13,
+                                                color: Colors.black,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                              decoration: InputDecoration(
+                                                border: InputBorder.none,
+                                                contentPadding: EdgeInsets.only(
+                                                  bottom: 16,
+                                                  left: 10,
+                                                ),
+                                                hintText: 'Enter text here',
+                                                hintStyle: TextStyle(
+                                                  fontFamily: "memo",
+                                                  fontSize: 13,
+                                                  color: Colors.grey,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
                                             ),
                                           ),
                                         ),

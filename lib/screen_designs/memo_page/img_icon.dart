@@ -12,8 +12,8 @@ class _ImgIconState extends State<ImgIcon> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: widget.constraints.maxWidth * 0.1,
-      height: widget.constraints.maxWidth * 0.1,
+      width: widget.constraints.maxWidth * 0.12,
+      height: widget.constraints.maxWidth * 0.12,
       decoration: BoxDecoration(
         color: Colors.redAccent,
         border: Border.all(

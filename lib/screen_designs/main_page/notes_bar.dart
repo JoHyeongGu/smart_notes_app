@@ -44,53 +44,55 @@ class _NotesBarState extends State<NotesBar> {
                     horizontal: 20,
                   ),
                   child: Center(
-                    child: Column(
-                      spacing: 5,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        LayoutBuilder(
-                          builder: (context, constraint) {
-                            return Container(
-                              height: 5,
-                              width: constraint.maxWidth,
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(
-                                  color: Color(0xff4e100c),
-                                  width: 0.2,
-                                ),
-                              ),
-                              padding: EdgeInsets.only(
-                                right:
-                                    constraint.maxWidth *
-                                    (taskData
-                                            .where((t) => !t.completed)
-                                            .length /
-                                        taskData.length),
-                              ),
-                              child: Container(color: Colors.redAccent),
-                            );
-                          },
-                        ),
-                        Row(
-                          spacing: 8,
-                          children: [
-                            if (taskData
-                                .where((task) => !task.completed)
-                                .isNotEmpty)
-                              Container(
-                                width: widget.constraints.maxHeight * 0.005,
-                                height: widget.constraints.maxHeight * 0.005,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        spacing: 5,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          LayoutBuilder(
+                            builder: (context, constraint) {
+                              return Container(
+                                height: 5,
+                                width: constraint.maxWidth,
                                 decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.8),
-                                  borderRadius: BorderRadius.circular(100),
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: Color(0xff4e100c),
+                                    width: 0.2,
+                                  ),
                                 ),
-                              ),
-                            TaskTitle(widget.constraints),
-                          ],
-                        ),
-                      ],
+                                padding: EdgeInsets.only(
+                                  right:
+                                      constraint.maxWidth *
+                                      (taskData
+                                              .where((t) => !t.completed)
+                                              .length /
+                                          taskData.length),
+                                ),
+                                child: Container(color: Colors.redAccent),
+                              );
+                            },
+                          ),
+                          Row(
+                            spacing: 8,
+                            children: [
+                              if (taskData
+                                  .where((task) => !task.completed)
+                                  .isNotEmpty)
+                                Container(
+                                  width: widget.constraints.maxHeight * 0.005,
+                                  height: widget.constraints.maxHeight * 0.005,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white.withValues(alpha: 0.8),
+                                    borderRadius: BorderRadius.circular(100),
+                                  ),
+                                ),
+                              TaskTitle(widget.constraints),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

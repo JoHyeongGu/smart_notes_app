@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_notes/screen_designs/memo_page/ai_icon.dart';
+import 'package:mobile_notes/screen_designs/memo_page/ai_image_icon.dart';
+import 'package:mobile_notes/screen_designs/memo_page/ai_summary.dart';
 import 'package:mobile_notes/screen_designs/memo_page/camera_icon.dart';
 import 'package:mobile_notes/screen_designs/memo_page/img_icon.dart';
 import 'package:mobile_notes/screen_designs/memo_page/pencil_icon.dart';
+import 'package:mobile_notes/screen_designs/memo_page/summary_window.dart';
 import 'package:mobile_notes/screen_designs/memo_page/txt_icon.dart';
-import 'package:mobile_notes/widgets/txt.dart';
 
 class MemoPageDesign extends StatefulWidget {
   final PageController headController;
@@ -16,6 +17,8 @@ class MemoPageDesign extends StatefulWidget {
 
 class _MemoPageDesignState extends State<MemoPageDesign> {
   late TextEditingController titleController;
+  bool summaryWindow = false;
+  bool drawClicked = true;
 
   @override
   void initState() {
@@ -27,6 +30,19 @@ class _MemoPageDesignState extends State<MemoPageDesign> {
   void dispose() {
     titleController.dispose();
     super.dispose();
+  }
+
+  void switchSummary(bool? _turn) {
+    if (drawClicked) drawClicked = false;
+    if (_turn == null) {
+      setState(() {
+        summaryWindow = !summaryWindow;
+      });
+    } else {
+      setState(() {
+        summaryWindow = _turn;
+      });
+    }
   }
 
   @override
@@ -69,7 +85,7 @@ class _MemoPageDesignState extends State<MemoPageDesign> {
                             style: TextStyle(
                               fontFamily: "memo",
                               color: Colors.black,
-                              fontSize: constraints.maxWidth * 0.05,
+                              fontSize: constraints.maxWidth * 0.06,
                             ),
                             textAlign: TextAlign.center,
                             cursorColor: Colors.black,
@@ -90,21 +106,48 @@ class _MemoPageDesignState extends State<MemoPageDesign> {
                     ),
                   ),
                 ),
-                Positioned(
-                  top: constraints.maxHeight * 0.1,
-                  left: constraints.maxWidth * 0.1,
-                  child: Image.asset(
-                    "assets/hand-memo.png",
-                    width: constraints.maxWidth * 0.8,
+                Padding(
+                  padding: const EdgeInsets.only(top: 50),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Image.asset(
+                          "assets/hand-memo.png",
+                          width: constraints.maxWidth * 0.8,
+                        ),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 13),
+                            child: Image.asset(
+                              "assets/ai-image.png",
+                              width: constraints.maxWidth * 0.6,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 600),
+                      ],
+                    ),
                   ),
                 ),
-                Positioned(
-                  top: constraints.maxHeight * 0.4,
-                  left: constraints.maxWidth * 0.1,
-                  child: Image.asset(
-                    "assets/ai-image.png",
-                    width: constraints.maxWidth * 0.6,
+                IgnorePointer(
+                  ignoring: !summaryWindow,
+                  child: GestureDetector(
+                    onTap: () {
+                      switchSummary(false);
+                    },
+                    child: AnimatedContainer(
+                      duration: Duration(milliseconds: 300),
+                      color: summaryWindow
+                          ? Colors.black.withValues(alpha: 0.1)
+                          : Colors.transparent,
+                    ),
                   ),
+                ),
+                AnimatedPositioned(
+                  duration: Duration(milliseconds: 300),
+                  bottom: summaryWindow ? 0 : -300,
+                  child: SummaryWindow(constraints, windowOn: summaryWindow),
                 ),
                 Align(
                   alignment: Alignment.bottomCenter,
@@ -137,16 +180,18 @@ class _MemoPageDesignState extends State<MemoPageDesign> {
                           child: Row(
                             spacing: constraints.maxWidth * 0.05,
                             mainAxisAlignment: MainAxisAlignment.center,
-                            children:
-                                [
-                                      AiIcon(constraints),
-                                      ImgIcon(constraints),
-                                      TxtIcon(constraints),
-                                      PencilIcon(constraints),
-                                      CameraIcon(constraints),
-                                    ]
-                                    .map((icon) => GestureDetector(child: icon))
-                                    .toList(),
+                            children: [
+                              TxtIcon(constraints),
+                              PencilIcon(constraints, isClicked: drawClicked),
+                              ImgIcon(constraints),
+                              CameraIcon(constraints),
+                              AiImageIcon(constraints),
+                              AiSummary(
+                                constraints,
+                                switchSummary: switchSummary,
+                                isClicked: summaryWindow,
+                              ),
+                            ],
                           ),
                         ),
                       ],

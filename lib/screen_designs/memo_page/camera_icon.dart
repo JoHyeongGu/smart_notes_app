@@ -12,8 +12,8 @@ class _CameraIconState extends State<CameraIcon> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: widget.constraints.maxWidth * 0.1,
-      height: widget.constraints.maxWidth * 0.1,
+      width: widget.constraints.maxWidth * 0.12,
+      height: widget.constraints.maxWidth * 0.12,
       decoration: BoxDecoration(
         color: Colors.redAccent,
         border: Border.all(

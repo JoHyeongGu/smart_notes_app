@@ -77,6 +77,17 @@ class _MainPageDesignState extends State<MainPageDesign> {
     });
   }
 
+  void closeTaskNote() {
+    taskNoteController.animateTo(
+      0,
+      duration: Duration(milliseconds: 500),
+      curve: Curves.easeInOutCirc,
+    );
+    setState(() {
+      canTouchTaskNote = false;
+    });
+  }
+
   void updateTaskNotePos(double offset) {
     if (offset - 100 <= -taskNoteController.position.viewportDimension) return;
     taskNoteController.jumpTo(-offset + 100);
@@ -317,67 +328,62 @@ class _MainPageDesignState extends State<MainPageDesign> {
                                   else
                                     Expanded(
                                       child: SingleChildScrollView(
-                                        child: SingleChildScrollView(
-                                          scrollDirection: Axis.horizontal,
-                                          child: Column(
-                                            children: List.filled(
-                                              5,
-                                              Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                      horizontal: 7,
-                                                    ),
-                                                child: Row(
-                                                  spacing: 7,
-                                                  children: List.filled(
-                                                    4,
-                                                    GestureDetector(
-                                                      onTap: () {
-                                                        widget.headController
-                                                            .animateToPage(
-                                                              2,
-                                                              duration:
-                                                                  Duration(
-                                                                    seconds: 1,
-                                                                  ),
-                                                              curve: Curves
-                                                                  .easeInOutCirc,
-                                                            );
-                                                      },
-                                                      child: Container(
-                                                        width:
-                                                            constraints
-                                                                .maxWidth *
-                                                            0.25,
-                                                        height:
-                                                            constraints
-                                                                .maxHeight *
-                                                            0.2,
-                                                        margin:
-                                                            EdgeInsets.symmetric(
-                                                              vertical: 5,
-                                                              horizontal: 1,
-                                                            ),
-                                                        padding: EdgeInsets.all(
-                                                          5,
-                                                        ),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                              color:
-                                                                  Colors.white,
-                                                              boxShadow: [
-                                                                BoxShadow(
-                                                                  color: Colors
-                                                                      .black,
-                                                                  blurRadius: 3,
-                                                                ),
-                                                              ],
-                                                            ),
-                                                        child: Center(
-                                                          child: Txt(
-                                                            "모바일 UI/UX 프로젝트에 관한 메모",
-                                                            maxLine: 4,
+                                        child: Column(
+                                          spacing: 10,
+                                          children: List.filled(
+                                            5,
+                                            Row(
+                                              spacing: 15,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: List.filled(
+                                                3,
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    widget.headController
+                                                        .animateToPage(
+                                                          2,
+                                                          duration: Duration(
+                                                            seconds: 1,
                                                           ),
+                                                          curve: Curves
+                                                              .easeInOutCirc,
+                                                        );
+                                                  },
+                                                  child: Flexible(
+                                                    child: Container(
+                                                      constraints:
+                                                          BoxConstraints(
+                                                            maxWidth:
+                                                                constraints
+                                                                    .maxWidth /
+                                                                4,
+                                                          ),
+                                                      height:
+                                                          constraints
+                                                              .maxHeight *
+                                                          0.2,
+                                                      margin:
+                                                          EdgeInsets.symmetric(
+                                                            vertical: 5,
+                                                            horizontal: 1,
+                                                          ),
+                                                      padding: EdgeInsets.all(
+                                                        5,
+                                                      ),
+                                                      decoration: BoxDecoration(
+                                                        color: Colors.white,
+                                                        boxShadow: [
+                                                          BoxShadow(
+                                                            color: Colors.black,
+                                                            blurRadius: 3,
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      child: Center(
+                                                        child: Txt(
+                                                          "모바일 UI/UX 프로젝트에 관한 메모",
+                                                          maxLine: 4,
                                                         ),
                                                       ),
                                                     ),
@@ -475,6 +481,7 @@ class _MainPageDesignState extends State<MainPageDesign> {
                   controller: taskNoteController,
                   updateTaskNotePos: updateTaskNotePos,
                   autoScrollTaskNote: autoScrollTaskNote,
+                  close: closeTaskNote,
                 ),
               ),
               IgnorePointer(

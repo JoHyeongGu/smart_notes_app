@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_notes/widgets/txt.dart';
 
 class TxtIcon extends StatefulWidget {
   final BoxConstraints constraints;
@@ -13,8 +12,8 @@ class _TxtIconState extends State<TxtIcon> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: widget.constraints.maxWidth * 0.1,
-      height: widget.constraints.maxWidth * 0.1,
+      width: widget.constraints.maxWidth * 0.12,
+      height: widget.constraints.maxWidth * 0.12,
       decoration: BoxDecoration(
         color: Colors.redAccent,
         border: Border.all(

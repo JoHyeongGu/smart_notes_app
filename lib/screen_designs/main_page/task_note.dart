@@ -9,6 +9,7 @@ class TaskNote extends StatefulWidget {
   final BoxConstraints constraints;
   final Function(double) updateTaskNotePos;
   final Function(double, bool) autoScrollTaskNote;
+  final Function close;
   const TaskNote(
     this.calenderName,
     this.headController,
@@ -17,6 +18,7 @@ class TaskNote extends StatefulWidget {
     required this.controller,
     required this.updateTaskNotePos,
     required this.autoScrollTaskNote,
+    required this.close,
   });
 
   @override
@@ -347,10 +349,17 @@ class _TaskNoteState extends State<TaskNote> {
               width: widget.constraints.maxWidth,
               height: widget.constraints.maxHeight,
             ),
+            GestureDetector(
+              onTap: () => widget.close(),
+              child: Container(
+                color: Colors.transparent,
+                width: widget.constraints.maxWidth,
+                height: 45,
+              ),
+            ),
             Container(
               width: widget.constraints.maxWidth,
               height: widget.constraints.maxHeight,
-              margin: EdgeInsets.only(top: 45),
               decoration: BoxDecoration(
                 color: Colors.red,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
